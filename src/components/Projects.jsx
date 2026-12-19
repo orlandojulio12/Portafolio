@@ -34,14 +34,11 @@ const Gallery = ({ project }) => {
   );
 };
 
-const SiteLink = ({ project, className }) => {
-  const label = project.url.includes('github') ? 'Ver código' : 'Visitar sitio';
-  return (
-    <a href={project.url} target="_blank" rel="noreferrer" aria-label={`${label} de ${project.name}`} className={className}>
-      {label} <FaExternalLinkAlt aria-hidden="true" />
-    </a>
-  );
-};
+const SiteLink = ({ project, className }) => (
+  <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visitar sitio de ${project.name}`} className={className}>
+    Visitar sitio <FaExternalLinkAlt aria-hidden="true" />
+  </a>
+);
 
 const Projects = () => {
   const [filter, setFilter] = useState('todos');
@@ -78,11 +75,13 @@ const Projects = () => {
                       <span className="mt-4 flex flex-wrap gap-2">{project.tech.slice(0, 3).map((t) => <span key={t} className="chip">{t}</span>)}</span>
                     </span>
                   </button>
-                    <div className="px-5 pb-5">
-                      {project.url
-                        ? <SiteLink project={project} className="btn-line w-full" />
-                        : <p className="flex min-h-11 items-center justify-center text-xs text-muted">Sin sitio público</p>}
-                    </div>
+                    {!project.noNote && (
+                      <div className="px-5 pb-5">
+                        {project.url
+                          ? <SiteLink project={project} className="btn-line w-full" />
+                          : <p className="flex min-h-11 items-center justify-center text-xs text-muted">Sin sitio público</p>}
+                      </div>
+                    )}
                   </div>
             </motion.li>
           ))}

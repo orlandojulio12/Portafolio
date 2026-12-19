@@ -48,7 +48,7 @@ export const projects = [
     ['Centraliza la información y registra procesos.', 'Tableros para monitorear cada fase.'], ['Plataforma web', 'Tableros'], ['segagro']),
   p('pyomo', 'Optimización energética', 'Modelos matemáticos', ['datos'],
     'Asigna ofertas de energía a la demanda y exporta los resultados a Excel.',
-    ['Colaboración como desarrollador.', 'Proyección de indexadores y evaluación de criterios.'], ['Python', 'Pyomo', 'Pandas', 'CBC'], ['pyomo'], { url: 'https://github.com/Josetapia23/AutomatizacionPyomo' }),
+    ['Colaboración como desarrollador.', 'Proyección de indexadores y evaluación de criterios.'], ['Python', 'Pyomo', 'Pandas', 'CBC'], ['pyomo'], { noNote: true }),
   p('sinriesgo', 'Sin Riesgo', 'Seguridad vial laboral', ['web'],
     'Módulos para gestionar riesgos de movilidad, capacitación y cumplimiento.',
     ['Seguimiento de normas de seguridad vial.', 'Evaluación de condiciones de riesgo.'], ['Plataforma web'], ['sinriesgo'], { url: 'https://sinriesgo.co/' }),
@@ -59,7 +59,7 @@ export const projects = [
   p('novedades', 'Novedades y ausentismo', 'Talento Humano · SENA', ['web', 'datos'], 'Registro de ausencias con notificaciones, historial y reportes.',
     ['Reportes para Talento Humano e identificación de patrones.'], ['Plataforma web', 'Reportes'], ['novedades']),
   p('santaveronica', 'Restaurantes de Santa Verónica', 'Promoción local', ['web'], 'Menús interactivos y promociones de restaurantes locales.',
-    ['Catálogo de establecimientos y panel de administración.'], ['Plataforma web'], ['santaveronica'], { url: 'https://github.com/orlandojulio12/Santa-Veronica' }),
+    ['Catálogo de establecimientos y panel de administración.'], ['Plataforma web'], ['santaveronica'], { noNote: true }),
   p('siar', 'SIAR · Documentos', 'Automatización documental', ['datos'], 'Divide PDF, aplica OCR, convierte a PDF/A y organiza las rutas en base de datos.',
     ['Herramienta en Python para archivo a largo plazo.'], ['Python', 'OCR', 'PDF/A'], [], { url: 'https://siar.com.co/' }),
 ];
