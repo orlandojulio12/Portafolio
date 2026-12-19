@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub, FaPaperPlane } from 'react-icons/fa';
 import Section from '../ui/Section';
+import Modal from '../ui/Modal';
 import { profile, mainServices, extraServices } from '../data';
 
 const options = ['Oferta de empleo', ...[...mainServices, ...extraServices].map((x) => x.title), 'Otro'];
@@ -18,13 +19,16 @@ const empty = { name: '', email: '', topic: options[0], message: '' };
 
 const Contact = () => {
   const [form, setForm] = useState(empty);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | slow | sent | error
+  const [popup, setPopup] = useState(false); // se abre al confirmar, aunque la respuesta llegue tarde
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   const submit = async (e) => {
     e.preventDefault();
     const honey = e.currentTarget.elements._honey.value;
     setStatus('sending');
+    // FormSubmit a veces entrega el correo y tarda en confirmar: no dejamos a la persona esperando a ciegas.
+    const slow = setTimeout(() => setStatus('slow'), 8000);
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -43,8 +47,11 @@ const Contact = () => {
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
       setForm(empty);
       setStatus('sent');
+      setPopup(true);
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(slow);
     }
   };
 
@@ -66,11 +73,12 @@ const Contact = () => {
           </label>
           {/* trampa para bots: las personas no la ven */}
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-          <button type="submit" disabled={status === 'sending'} className="btn-solid disabled:cursor-wait disabled:opacity-60">
+          <button type="submit" disabled={status === 'sending' || status === 'slow'} className="btn-solid disabled:cursor-wait disabled:opacity-60">
             <FaPaperPlane aria-hidden="true" /> {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
           </button>
           <p role="status" className="text-sm">
             {status === 'sent' && <span className="text-teal">Mensaje enviado. Gracias, te responderé pronto.</span>}
+            {status === 'slow' && <span className="text-muted">La confirmación está tardando, pero no hace falta que lo envíes de nuevo. Si no recibes respuesta, escríbeme por <a className="text-brand underline" href={profile.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>.</span>}
             {status === 'error' && <span>No se pudo enviar. Escríbeme a <a className="text-brand underline" href={`mailto:${profile.email}`}>{profile.email}</a> o por <a className="text-brand underline" href={profile.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>.</span>}
           </p>
         </form>
@@ -84,6 +92,9 @@ const Contact = () => {
           ))}
         </ul>
       </div>
+      <Modal open={popup} onClose={() => setPopup(false)} title="¡Mensaje enviado!" description="Gracias por escribirme. Te responderé pronto al correo que dejaste.">
+        <button type="button" onClick={() => setPopup(false)} className="btn-solid mt-6">Entendido</button>
+      </Modal>
     </Section>
   );
 };
