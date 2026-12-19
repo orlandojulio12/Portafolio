@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Tabs, TabsList, TabsTrigger, TabsHighlight, TabsHighlightItem } from '@animate-ui/react/primitives/tabs';
-import { Tilt, TiltContent } from '@animate-ui/react/primitives/effects/tilt';
 import { FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaFileAlt } from 'react-icons/fa';
 import Section from '../ui/Section';
 import Modal from '../ui/Modal';
@@ -69,9 +68,7 @@ const Projects = () => {
         <AnimatePresence mode="popLayout">
           {list.map((project, i) => (
             <motion.li key={project.id} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} className={`${filter === 'todos' && project.featured ? 'lg:col-span-3' : 'lg:col-span-2'} ${!all && i >= 6 ? 'max-sm:hidden' : ''}`}>
-              <Tilt maxTilt={5} className="h-full">
-                <TiltContent className="h-full">
-                  <div className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-brand">
+                                <div className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl">
                   <button type="button" onClick={() => { setCurrent(project); setOpen(true); }} className="flex w-full flex-1 cursor-pointer flex-col text-left">
                     <span className="block w-full overflow-hidden"><Cover project={project} className="transition-transform duration-500 group-hover:scale-105" /></span>
                     <span className="flex flex-1 flex-col p-5">
@@ -87,8 +84,6 @@ const Projects = () => {
                         : <p className="flex min-h-11 items-center justify-center text-xs text-muted">Sin sitio público</p>}
                     </div>
                   </div>
-                </TiltContent>
-              </Tilt>
             </motion.li>
           ))}
         </AnimatePresence>
