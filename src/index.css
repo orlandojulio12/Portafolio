@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 8 13 28; --surface: 17 25 48; --line: 40 52 86;
+  --text: 236 240 250; --muted: 160 172 200; --brand: 96 148 255; --teal: 45 212 191;
+  color-scheme: dark;
+}
+:root.light {
+  --bg: 247 249 253; --surface: 255 255 255; --line: 214 222 238;
+  --text: 18 27 49; --muted: 76 88 115; --brand: 29 78 216; --teal: 15 118 110;
+  color-scheme: light;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-sans text-text antialiased; }
+  section[id] { scroll-margin-top: 5rem; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-teal; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5 sm:px-8; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-95; }
+  .btn-solid { @apply btn bg-brand text-bg hover:brightness-110; }
+  .btn-line { @apply btn border border-line bg-surface/60 text-text hover:border-brand; }
+  .chip { @apply rounded-full border border-line px-3 py-1 text-xs font-medium text-muted; }
+  .grad { @apply bg-gradient-to-r from-brand to-teal bg-clip-text text-transparent; }
+  .field { @apply mt-1 w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-text focus:border-brand; }
+}
+
+.aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(60px, 40px, 0) scale(1.15); } }
+.marquee { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.float { animation: float 6s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora, .marquee, .float { animation: none; }
+}
