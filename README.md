@@ -18,7 +18,6 @@ npm run build    # genera dist/
 
 - Animaciones con [Animate UI](https://animate-ui.com/) y `motion`; respetan "reducir movimiento".
 - Servicios, proceso y preguntas frecuentes también están en `src/data.js`.
-- Tu foto: guárdala como `public/foto.jpg` y pon `photo: '/foto.jpg'` en `src/data.js`.
 - `npm run build` pre-renderiza el HTML y genera datos estructurados y `robots.txt`
   (`scripts/prerender.js`). La dirección del sitio sale de la variable `URL` de Netlify;
   en otro hosting o al subir `dist` a mano, define `SITE_URL` para tener canonical,

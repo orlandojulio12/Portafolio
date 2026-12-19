@@ -30,7 +30,6 @@ const Hero = () => {
       </div>
       <div className="wrap relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          {profile.photo && <img src={profile.photo} alt={`Foto de ${profile.name}`} width="112" height="112" className="mb-6 h-28 w-28 rounded-full border-2 border-brand object-cover" />}
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-2 text-sm">
             <span className="h-2 w-2 animate-pulse rounded-full bg-teal" aria-hidden="true" />
             Disponible para empleo y proyectos

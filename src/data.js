@@ -8,8 +8,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/orlando-julio-33b6ab277/',
   github: 'https://github.com/orlandojulio12',
   cv: '/cv-orlando-julio.pdf',
-  // Pon tu foto en public/foto.jpg y cambia esta línea a: photo: '/foto.jpg'
-  photo: null,
 };
 
 export const wa = (text) => `${profile.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -63,7 +61,7 @@ export const projects = [
   p('santaveronica', 'Restaurantes de Santa Verónica', 'Promoción local', ['web'], 'Menús interactivos y promociones de restaurantes locales.',
     ['Catálogo de establecimientos y panel de administración.'], ['Plataforma web'], ['santaveronica'], { url: 'https://github.com/orlandojulio12/Santa-Veronica' }),
   p('siar', 'SIAR · Documentos', 'Automatización documental', ['datos'], 'Divide PDF, aplica OCR, convierte a PDF/A y organiza las rutas en base de datos.',
-    ['Herramienta en Python para archivo a largo plazo.'], ['Python', 'OCR', 'PDF/A'], []),
+    ['Herramienta en Python para archivo a largo plazo.'], ['Python', 'OCR', 'PDF/A'], [], { url: 'https://siar.com.co/' }),
 ];
 
 const s = (icon, title, short, includes, tech = []) => ({ icon, title, short, includes, tech });

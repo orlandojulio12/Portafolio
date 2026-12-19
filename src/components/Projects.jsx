@@ -35,6 +35,15 @@ const Gallery = ({ project }) => {
   );
 };
 
+const SiteLink = ({ project, className }) => {
+  const label = project.url.includes('github') ? 'Ver código' : 'Visitar sitio';
+  return (
+    <a href={project.url} target="_blank" rel="noreferrer" aria-label={`${label} de ${project.name}`} className={className}>
+      {label} <FaExternalLinkAlt aria-hidden="true" />
+    </a>
+  );
+};
+
 const Projects = () => {
   const [filter, setFilter] = useState('todos');
   const [open, setOpen] = useState(false);
@@ -62,7 +71,8 @@ const Projects = () => {
             <motion.li key={project.id} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} className={`${filter === 'todos' && project.featured ? 'lg:col-span-3' : 'lg:col-span-2'} ${!all && i >= 6 ? 'max-sm:hidden' : ''}`}>
               <Tilt maxTilt={5} className="h-full">
                 <TiltContent className="h-full">
-                  <button type="button" onClick={() => { setCurrent(project); setOpen(true); }} className="card group flex h-full w-full cursor-pointer flex-col overflow-hidden text-left transition-colors hover:border-brand">
+                  <div className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-brand">
+                  <button type="button" onClick={() => { setCurrent(project); setOpen(true); }} className="flex w-full flex-1 cursor-pointer flex-col text-left">
                     <span className="block w-full overflow-hidden"><Cover project={project} className="transition-transform duration-500 group-hover:scale-105" /></span>
                     <span className="flex flex-1 flex-col p-5">
                       <span className="text-xs font-semibold uppercase tracking-wide text-teal">{project.kind}</span>
@@ -71,6 +81,12 @@ const Projects = () => {
                       <span className="mt-4 flex flex-wrap gap-2">{project.tech.slice(0, 3).map((t) => <span key={t} className="chip">{t}</span>)}</span>
                     </span>
                   </button>
+                    <div className="px-5 pb-5">
+                      {project.url
+                        ? <SiteLink project={project} className="btn-line w-full" />
+                        : <p className="flex min-h-11 items-center justify-center text-xs text-muted">Sin sitio público</p>}
+                    </div>
+                  </div>
                 </TiltContent>
               </Tilt>
             </motion.li>
@@ -82,10 +98,10 @@ const Projects = () => {
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title={current.name} description={current.summary}>
+        {current.url && <SiteLink project={current} className="btn-solid mt-4" />}
         <Gallery key={current.id} project={current} />
         <ul className="mt-5 list-disc space-y-2 pl-5">{current.points.map((t) => <li key={t}>{t}</li>)}</ul>
         <div className="mt-5 flex flex-wrap gap-2">{current.tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-        {current.url && <a href={current.url} target="_blank" rel="noreferrer" className="btn-solid mt-6">{current.url.includes('github') ? 'Ver código' : 'Visitar sitio'} <FaExternalLinkAlt aria-hidden="true" /></a>}
       </Modal>
     </Section>
   );
